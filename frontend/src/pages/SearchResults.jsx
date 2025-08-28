@@ -68,7 +68,7 @@ const SearchResults = () => {
                 <p className="text-gray-600 mt-1">
                   {filteredListings.length} {filteredListings.length === 1 ? 'stay' : 'stays'} 
                   {checkin && checkout && ` · ${checkin} – ${checkout}`}
-                  {totalGuests > 0 && ` · ${totalGuests} guest${totalGuests > 1 ? 's' : ''}`}
+                  {(adults + children) > 0 && ` · ${adults + children} guest${(adults + children) > 1 ? 's' : ''}`}
                 </p>
               </div>
               
