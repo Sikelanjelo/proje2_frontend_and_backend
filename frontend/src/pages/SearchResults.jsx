@@ -32,7 +32,9 @@ const SearchResults = () => {
     }
     
     const totalGuests = adults + children;
-    filtered = filtered.filter(listing => listing.guests >= totalGuests);
+    if (totalGuests > 0) {
+      filtered = filtered.filter(listing => listing.guests >= totalGuests);
+    }
     
     setFilteredListings(filtered);
   }, [searchParams, adults, children, location]);
