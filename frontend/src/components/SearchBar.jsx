@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Calendar } from "./ui/calendar";
@@ -8,6 +9,7 @@ import { Search, Users, CalendarIcon, Minus, Plus } from "lucide-react";
 import { format } from "date-fns";
 
 const SearchBar = ({ variant = "default" }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchData, setSearchData] = useState({
     where: "",
@@ -53,7 +55,7 @@ const SearchBar = ({ variant = "default" }) => {
     return (
       <div className="bg-white rounded-full shadow-lg border border-gray-200 flex items-center px-2 py-2 max-w-md mx-auto">
         <Input
-          placeholder="Search destinations"
+          placeholder={t("search.searchDestinations")}
           className="border-0 focus-visible:ring-0 text-sm font-medium flex-1"
           value={searchData.where}
           onChange={(e) => setSearchData(prev => ({ ...prev, where: e.target.value }))}
@@ -73,9 +75,9 @@ const SearchBar = ({ variant = "default" }) => {
     <div className="bg-white rounded-full shadow-xl border border-gray-200 flex items-center max-w-4xl mx-auto">
       {/* Where */}
       <div className="flex-1 px-8 py-4 border-r border-gray-200">
-        <label className="block text-xs font-semibold text-gray-900 mb-1">Where</label>
+        <label className="block text-xs font-semibold text-gray-900 mb-1">{t("search.where")}</label>
         <Input
-          placeholder="Search destinations"
+          placeholder={t("search.searchDestinations")}
           className="border-0 focus-visible:ring-0 text-sm placeholder-gray-400 p-0 h-6"
           value={searchData.where}
           onChange={(e) => setSearchData(prev => ({ ...prev, where: e.target.value }))}
@@ -89,10 +91,10 @@ const SearchBar = ({ variant = "default" }) => {
       }}>
         <PopoverTrigger asChild>
           <div className="flex-1 px-8 py-4 border-r border-gray-200 cursor-pointer hover:bg-gray-50 rounded-l-none transition-colors">
-            <label className="block text-xs font-semibold text-gray-900 mb-1">Check in</label>
+            <label className="block text-xs font-semibold text-gray-900 mb-1">{t("search.checkIn")}</label>
             <div className="flex items-center space-x-2">
               <span className="text-sm text-gray-400">
-                {searchData.checkIn ? format(searchData.checkIn, "MMM dd") : "Add dates"}
+                {searchData.checkIn ? format(searchData.checkIn, "MMM dd") : t("search.addDates")}
               </span>
               <CalendarIcon size={14} className="text-gray-400" />
             </div>
@@ -119,10 +121,10 @@ const SearchBar = ({ variant = "default" }) => {
       }}>
         <PopoverTrigger asChild>
           <div className="flex-1 px-8 py-4 border-r border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors">
-            <label className="block text-xs font-semibold text-gray-900 mb-1">Check out</label>
+            <label className="block text-xs font-semibold text-gray-900 mb-1">{t("search.checkOut")}</label>
             <div className="flex items-center space-x-2">
               <span className="text-sm text-gray-400">
-                {searchData.checkOut ? format(searchData.checkOut, "MMM dd") : "Add dates"}
+                {searchData.checkOut ? format(searchData.checkOut, "MMM dd") : t("search.addDates")}
               </span>
               <CalendarIcon size={14} className="text-gray-400" />
             </div>
@@ -146,11 +148,14 @@ const SearchBar = ({ variant = "default" }) => {
       <Popover open={showGuestPicker} onOpenChange={setShowGuestPicker}>
         <PopoverTrigger asChild>
           <div className="flex-1 px-8 py-4 cursor-pointer hover:bg-gray-50 rounded-r-full transition-colors">
-            <label className="block text-xs font-semibold text-gray-900 mb-1">Who</label>
+            <label className="block text-xs font-semibold text-gray-900 mb-1">{t("search.who")}</label>
             <div className="flex items-center justify-between">
               <span className="text-sm text-gray-400">
-                {totalGuests > 0 ? `${totalGuests} guest${totalGuests > 1 ? 's' : ''}` : "Add guests"}
-                {searchData.guests.infants > 0 && `, ${searchData.guests.infants} infant${searchData.guests.infants > 1 ? 's' : ''}`}
+                {totalGuests > 0 
+                  ? `${totalGuests} ${totalGuests > 1 ? t("search.guests") : t("search.guest")}`
+                  : t("search.addGuests")
+                }
+                {searchData.guests.infants > 0 && `, ${searchData.guests.infants} ${searchData.guests.infants > 1 ? t("listing.infants") : t("listing.infants").slice(0, -1)}`}
               </span>
               <Users size={14} className="text-gray-400" />
             </div>
@@ -161,8 +166,8 @@ const SearchBar = ({ variant = "default" }) => {
             {/* Adults */}
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-gray-900">Adults</div>
-                <div className="text-sm text-gray-500">Ages 13 or above</div>
+                <div className="font-medium text-gray-900">{t("listing.adults")}</div>
+                <div className="text-sm text-gray-500">{t("listing.agesAbove13")}</div>
               </div>
               <div className="flex items-center space-x-3">
                 <Button
@@ -189,8 +194,8 @@ const SearchBar = ({ variant = "default" }) => {
             {/* Children */}
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-gray-900">Children</div>
-                <div className="text-sm text-gray-500">Ages 2-12</div>
+                <div className="font-medium text-gray-900">{t("listing.children")}</div>
+                <div className="text-sm text-gray-500">{t("listing.ages2to12")}</div>
               </div>
               <div className="flex items-center space-x-3">
                 <Button
@@ -217,8 +222,8 @@ const SearchBar = ({ variant = "default" }) => {
             {/* Infants */}
             <div className="flex items-center justify-between">
               <div>
-                <div className="font-medium text-gray-900">Infants</div>
-                <div className="text-sm text-gray-500">Under 2</div>
+                <div className="font-medium text-gray-900">{t("listing.infants")}</div>
+                <div className="text-sm text-gray-500">{t("listing.under2")}</div>
               </div>
               <div className="flex items-center space-x-3">
                 <Button
