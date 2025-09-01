@@ -492,6 +492,7 @@ test_plan:
   test_priority: "high_first"
   testing_completed: true
   backend_testing_completed: true
+  internationalization_testing_completed: true
 
 agent_communication:
   - agent: "testing"
