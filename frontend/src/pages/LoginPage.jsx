@@ -112,14 +112,14 @@ const LoginPage = () => {
                 <div className="grid grid-cols-2 gap-4">
                   <Input
                     placeholder="First name"
-                    value={formData.firstName}
-                    onChange={(e) => handleInputChange("firstName", e.target.value)}
+                    value={formData.first_name}
+                    onChange={(e) => handleInputChange("first_name", e.target.value)}
                     className="rounded-lg"
                   />
                   <Input
                     placeholder="Last name"
-                    value={formData.lastName}
-                    onChange={(e) => handleInputChange("lastName", e.target.value)}
+                    value={formData.last_name}
+                    onChange={(e) => handleInputChange("last_name", e.target.value)}
                     className="rounded-lg"
                   />
                 </div>
