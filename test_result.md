@@ -480,10 +480,11 @@ frontend:
 
 metadata:
   created_by: "testing_agent"
-  version: "1.1"
-  test_sequence: 2
+  version: "1.2"
+  test_sequence: 3
   completed_at: "2025-01-28"
   backend_testing_completed: true
+  internationalization_testing_completed: true
 
 test_plan:
   current_focus: []
