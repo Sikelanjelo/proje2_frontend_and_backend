@@ -17,28 +17,63 @@ import {
   ChefHat,
   Shield
 } from "lucide-react";
-import { listings } from "../data/mockData";
+import { listingsService } from "../services/listings";
 
 const ListingDetails = () => {
   const { id } = useParams();
   const [listing, setListing] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(1);
 
   useEffect(() => {
-    const foundListing = listings.find(l => l.id === parseInt(id));
-    setListing(foundListing);
+    const fetchListing = async () => {
+      setLoading(true);
+      setError(null);
+      
+      try {
+        const result = await listingsService.getListing(id);
+        
+        if (result.success) {
+          setListing(result.listing);
+        } else {
+          setError(result.error);
+        }
+      } catch (err) {
+        setError('Failed to fetch listing details');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (id) {
+      fetchListing();
+    }
   }, [id]);
 
-  if (!listing) {
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-semibold text-gray-900 mb-4">Listing not found</h1>
-          <Link to="/">
-            <Button>Back to homepage</Button>
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-gray-900 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading listing details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !listing) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-semibold text-gray-900 mb-4">
+            {error || "Listing not found"}
+          </h1>
+          <Link to="/search">
+            <Button>Back to search</Button>
           </Link>
         </div>
       </div>
