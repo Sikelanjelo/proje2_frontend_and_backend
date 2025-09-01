@@ -14,8 +14,11 @@ SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-change-in-production")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30 * 24 * 60  # 30 days
 
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from typing import Optional
+
 # Security scheme
-security = HTTPBearer()
+security = HTTPBearer(auto_error=False)
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verify a plain password against a hashed password."""
@@ -53,6 +56,12 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     """Get current user from JWT token."""
     from database import get_database
     
+    if not credentials:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Could not validate credentials",
+        )
+    
     db = get_database()
     token = credentials.credentials
     payload = verify_token(token)
@@ -76,8 +85,11 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     del user_doc["_id"]
     return User(**user_doc)
 
-async def get_current_user_optional(credentials: HTTPAuthorizationCredentials = Depends(security)):
+async def get_current_user_optional(credentials: Optional[HTTPAuthorizationCredentials] = Depends(security)):
     """Get current user from JWT token, return None if not authenticated."""
+    if not credentials:
+        return None
+        
     try:
         return await get_current_user(credentials)
     except HTTPException:
