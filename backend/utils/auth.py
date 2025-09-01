@@ -73,7 +73,11 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
             detail="Could not validate credentials",
         )
     
-    user_doc = await db.users.find_one({"_id": user_id})
+    from bson import ObjectId
+    try:
+        user_doc = await db.users.find_one({"_id": ObjectId(user_id)})
+    except:
+        user_doc = None
     if user_doc is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
