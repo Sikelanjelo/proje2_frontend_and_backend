@@ -1,12 +1,18 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Card } from "../components/ui/card";
 import { Separator } from "../components/ui/separator";
 import { Eye, EyeOff, Mail, Phone, ArrowLeft } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import { useToast } from "../hooks/use-toast";
 
 const LoginPage = () => {
+  const navigate = useNavigate();
+  const { login, register, loading } = useAuth();
+  const { toast } = useToast();
+  
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [loginMethod, setLoginMethod] = useState("email"); // "email" or "phone"
@@ -14,14 +20,59 @@ const LoginPage = () => {
     email: "",
     phone: "",
     password: "",
-    firstName: "",
-    lastName: "",
+    first_name: "",
+    last_name: "",
     birthDate: ""
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
+    
+    try {
+      let result;
+      
+      if (isLogin) {
+        // Login
+        const credentials = {
+          email: loginMethod === "email" ? formData.email : formData.email, // Phone login not implemented yet
+          password: formData.password
+        };
+        
+        result = await login(credentials);
+      } else {
+        // Register
+        const userData = {
+          first_name: formData.first_name,
+          last_name: formData.last_name,
+          email: formData.email,
+          phone: loginMethod === "phone" ? formData.phone : null,
+          password: formData.password
+        };
+        
+        result = await register(userData);
+      }
+      
+      if (result.success) {
+        toast({
+          title: isLogin ? "Welcome back!" : "Account created!",
+          description: isLogin ? "Successfully logged in" : "Your account has been created successfully"
+        });
+        
+        navigate('/');
+      } else {
+        toast({
+          title: "Error",
+          description: result.error,
+          variant: "destructive"
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive"
+      });
+    }
   };
 
   const handleInputChange = (field, value) => {
