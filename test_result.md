@@ -432,17 +432,18 @@ frontend:
 
 metadata:
   created_by: "testing_agent"
-  version: "1.0"
-  test_sequence: 1
+  version: "1.1"
+  test_sequence: 2
   completed_at: "2025-01-28"
+  backend_testing_completed: true
 
 test_plan:
   current_focus: []
-  stuck_tasks:
-    - "Search results page"
+  stuck_tasks: []
   test_all: true
   test_priority: "high_first"
   testing_completed: true
+  backend_testing_completed: true
 
 agent_communication:
   - agent: "testing"
