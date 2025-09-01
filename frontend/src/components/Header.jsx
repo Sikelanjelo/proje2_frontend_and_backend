@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import { 
   Home, 
@@ -7,8 +8,7 @@ import {
   Wrench, 
   Users, 
   User, 
-  Menu, 
-  Globe 
+  Menu
 } from "lucide-react";
 import { 
   DropdownMenu, 
@@ -16,33 +16,42 @@ import {
   DropdownMenuItem, 
   DropdownMenuTrigger 
 } from "./ui/dropdown-menu";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useAuth } from "../context/AuthContext";
 
 const Header = () => {
+  const { t } = useTranslation();
+  const { isAuthenticated, logout } = useAuth();
   const [activeTab, setActiveTab] = useState("homes");
   const navigate = useNavigate();
 
   const navItems = [
     { 
       id: "homes", 
-      label: "Homes", 
+      label: t("nav.homes"), 
       icon: Home, 
       path: "/" 
     },
     { 
       id: "experiences", 
-      label: "Experiences", 
+      label: t("nav.experiences"), 
       icon: Sparkles, 
       path: "/experiences",
       isNew: true 
     },
     { 
       id: "services", 
-      label: "Services", 
+      label: t("nav.services"), 
       icon: Wrench, 
       path: "/services",
       isNew: true 
     }
   ];
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/');
+  };
 
   return (
     <header className="bg-white border-b border-gray-100 sticky top-0 z-50">
@@ -90,12 +99,10 @@ const Header = () => {
               to="/host"
               className="hidden md:block text-gray-700 hover:bg-gray-50 px-3 py-2 rounded-full transition-colors duration-200 font-medium"
             >
-              Become a host
+              {t("nav.becomeHost")}
             </Link>
             
-            <button className="p-2 hover:bg-gray-50 rounded-full transition-colors duration-200">
-              <Globe size={16} className="text-gray-700" />
-            </button>
+            <LanguageSwitcher />
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -110,20 +117,42 @@ const Header = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuItem onClick={() => navigate('/login')}>
-                  <span className="font-medium">Sign up</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate('/login')}>
-                  Log in
+                {!isAuthenticated ? (
+                  <>
+                    <DropdownMenuItem onClick={() => navigate('/login')}>
+                      <span className="font-medium">{t("nav.signUp")}</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => navigate('/login')}>
+                      {t("nav.login")}
+                    </DropdownMenuItem>
+                  </>
+                ) : (
+                  <>
+                    <DropdownMenuItem onClick={() => navigate('/profile')}>
+                      {t("profile.profile")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => navigate('/trips')}>
+                      {t("trips.trips")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => navigate('/wishlists')}>
+                      {t("wishlists.wishlists")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => navigate('/messages')}>
+                      {t("messages.messages")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={handleLogout}>
+                      {t("auth.logOut") || "Log out"}
+                    </DropdownMenuItem>
+                  </>
+                )}
+                <DropdownMenuItem onClick={() => navigate('/host')}>
+                  {t("nav.airbnbYourHome")}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => navigate('/host')}>
-                  Airbnb your home
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate('/host')}>
-                  Airbnb your experience
+                  {t("nav.airbnbYourExperience")}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  Help Center
+                  {t("nav.helpCenter")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
