@@ -12,6 +12,7 @@ import WishlistsPage from "./pages/WishlistsPage";
 import MessagesPage from "./pages/MessagesPage";
 import HostPage from "./pages/HostPage";
 import "./App.css";
+import "./i18n"; // Initialize i18n
 
 function App() {
   return (
