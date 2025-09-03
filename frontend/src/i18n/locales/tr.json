@@ -102,7 +102,14 @@
     "infants": "Bebekler",
     "agesAbove13": "13 yaş ve üzeri",
     "ages2to12": "2-12 yaş arası",
-    "under2": "2 yaş altı"
+    "under2": "2 yaş altı",
+    "entireHouse": "Tüm ev",
+    "entireVilla": "Tüm villa",
+    "entireCabin": "Tüm kulübe", 
+    "entireCaveHouse": "Tüm mağara ev",
+    "entireApartment": "Tüm daire",
+    "subtotal": "Ara toplam",
+    "taxes": "Vergiler"
   },
   "auth": {
     "welcomeBack": "Tekrar hoş geldin",
