@@ -271,6 +271,23 @@
     "villa": "Villa",
     "cabin": "Kulübe",
     "apartment": "Daire",
-    "house": "Ev"
+    "house": "Ev",
+    "showMap": "Haritayı göster",
+    "showList": "Listeyi göster",
+    "backToHomepage": "Anasayfaya dön",
+    "tryAgain": "Tekrar dene",
+    "loading": "Yükleniyor",
+    "error": "Hata",
+    "success": "Başarılı",
+    "cancel": "İptal",
+    "continue": "Devam et",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "create": "Oluştur",
+    "update": "Güncelle",
+    "search": "Arama",
+    "filter": "Filtre",
+    "sort": "Sırala",
+    "new": "YENİ"
   }
 }
