@@ -67,7 +67,12 @@
     "bathrooms": "Banyo",
     "any": "Herhangi",
     "clearAll": "Tümünü temizle",
-    "showResults": "Sonuçları göster"
+    "showResults": "Sonuçları göster",
+    "priceRangePerNight": "Gecelik fiyat aralığı",
+    "min": "En düşük",
+    "max": "En yüksek",
+    "propertyType": "Mülk türü",
+    "bookingOptions": "Rezervasyon seçenekleri"
   },
   "listing": {
     "backToResults": "Sonuçlara dön",
