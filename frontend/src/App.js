@@ -5,6 +5,8 @@ import { AuthProvider } from "./context/AuthContext";
 import HomePage from "./pages/HomePage";
 import SearchResults from "./pages/SearchResults";
 import ListingDetails from "./pages/ListingDetails";
+import ExperiencesPage from "./pages/ExperiencesPage";
+import ServicesPage from "./pages/ServicesPage";
 import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
 import TripsPage from "./pages/TripsPage";
@@ -23,6 +25,8 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/search" element={<SearchResults />} />
             <Route path="/listing/:id" element={<ListingDetails />} />
+            <Route path="/experiences" element={<ExperiencesPage />} />
+            <Route path="/services" element={<ServicesPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/trips" element={<TripsPage />} />
